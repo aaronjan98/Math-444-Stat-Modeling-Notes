@@ -14,7 +14,7 @@
 - **`regsubsets()` finds the best model *of each size* by directly minimizing $RSS$** (equivalently maximizing $R^2$/adjusted $R^2$) — it is **not** doing a sequence of hypothesis tests. Comparing across sizes afterward (by adjusted $R^2$, $AIC$, $AIC_c$, or $BIC$) is a separate step.
 - **Stepwise selection (forward / backward / both) adds or removes one variable at a time**, guided by whichever criterion is specified (`step(..., k=2)` for $AIC$, `step(..., k=log(n))` for $BIC$) — unlike `regsubsets()`, this *is* a sequential, one-variable-at-a-time search, not an exhaustive comparison of every subset.
 	- Caution: stepwise procedures can keep adding a variable for a negligible gain in fit — "passing" the inclusion criterion by a hair doesn't mean the variable is practically worth keeping.
-- **Train/test validation checks predictive performance directly**, independent of any likelihood-based penalty: fit candidate models on a training subset, then compare their prediction error on a held-out test subset they never saw during fitting.
+- **Train/test validation checks predictive performance directly**, independent of any likelihood-based penalty: fit candidate models on a training subset, then compare their prediction error on a held-out test subset they never saw during fitting. (Confirmed excluded from Midterm II — reserved for the course's model-building project instead.)
 
 ## Practice Problems
 

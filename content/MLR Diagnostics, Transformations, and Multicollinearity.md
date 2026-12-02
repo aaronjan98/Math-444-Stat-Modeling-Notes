@@ -2,6 +2,11 @@
 
 - **MLR diagnostics extend the same SLR checks ([[Regression Diagnostics and Leverage]]) to multiple predictors, plus a few checks that only make sense once there's more than one $X$.**
 	- The seven goals: check linearity (per predictor, not just overall), check constant variance, check normality of residuals, identify outliers, identify high-leverage/influential points, check multicollinearity among predictors, and (if data is time-ordered) check whether residuals are correlated.
+- **The hat matrix $H=X(X'X)^{-1}X'$ generalizes SLR's leverage/residual diagnostics to MLR directly** — same formulas as [[Fitting a Multiple Linear Regression]], now applied to diagnostics specifically.
+	- Leverage of point $i$ is the diagonal entry $h_{ii}$ of $H$; high-leverage cutoff $h_{ii}>2p/n$, where $p$ is the total parameter count (intercept included).
+	- Standardized residual: $r_i=\dfrac{\hat e_i}{S\sqrt{1-h_{ii}}}$.
+	- Cook's distance: $D_i=\dfrac{r_i^2}{2}\cdot\dfrac{h_{ii}}{1-h_{ii}}$, flagged when $D_i>4/(n-2)$.
+	- Nothing here is a new formula — it's the same $H$, $h_{ii}$, $r_i$, $D_i$ already defined for SLR, just evaluated on MLR's larger $X$ matrix.
 - **A single residuals-vs-fitted plot can hide which predictor is actually causing a problem — marginal model plots isolate one predictor at a time.**
 	- Idea: plot the response (or residuals) against one predictor while implicitly controlling for the others, instead of collapsing everything into one fitted-value axis.
 	- **Confounding warning, same idea as a marginal model plot's whole point**: two variables can look strongly related only because both are driven by a third variable. Classic example: shoe size and height look correlated across a general population, but that's driven by age (in children) — control for age and the shoe-size/height relationship itself disappears.

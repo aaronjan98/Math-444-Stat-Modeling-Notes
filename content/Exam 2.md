@@ -1,8 +1,11 @@
 - **Exam:** Thursday, December 3, 2026
-	- Coverage not yet locked by the instructor. Confirmed so far: Chapter 4 (Weighted Least Squares), the back half of Chapter 5 (ANCOVA/dummy variables), Chapter 6 (MLR diagnostics, transformations, multicollinearity), Chapter 7 (model building/variable selection), and a multivariate unit on Principal Component Analysis (Johnson & Wichern, Ch. 8). Nonparametric regression was announced for the class session immediately before the exam — watch for an update once that's covered.
+	- **Coverage confirmed by the instructor:** Chapter 3 (diagnostics/transformation, repeated from Ch. 6), Chapter 4 (Weighted Least Squares), Chapter 5 (MLR, ANCOVA/dummy variables), Chapter 6 (leverage, residual properties, transformation, multicollinearity/VIF, variable selection), Chapter 7.1–7.2 only (adjusted $R^2$, AIC, BIC), and a multivariate unit on Principal Component Analysis (Johnson & Wichern, Ch. 8: eigenvalues/eigenvectors, PC values, scree plots). Plus multiple choice/conceptual questions.
 	- **Confirmed exam-content flag:** PCA — eigenvalues of $\Sigma$ will be given, with the task of identifying/working out the first principal component from them.
+	- **Confirmed exam-content flag:** the hat matrix $H=X(X'X)^{-1}X'$ — its diagonal entries are what's used to find leverage points, standardized residuals, and Cook's distance, generalizing SLR diagnostics ([[Regression Diagnostics and Leverage]]) to MLR.
 	- **Confirmed NOT directly tested:** the MLE derivation itself — know *what* MLE does and that Gaussian MLE coefficients equal OLS, not how to re-derive the general MLE machinery.
-	- **Confirmed NOT required (for now):** PCA's "Large Sample Inference" material.
+	- **Confirmed NOT required:** PCA's "Large Sample Inference" material.
+	- **Confirmed excluded:** Chapter 7.3, training/test split validation — reserved for the course's model-building project, not this exam.
+	- Nonparametric regression was announced but the class session meant to cover it ran out of time on a PCA demo instead — unlikely to appear.
 	- Format not yet confirmed — Midterm I was 50% R output interpretation, 20% conceptual multiple choice, 30% theoretical; no statement yet on whether this holds for Midterm II.
 	- Covers material **since Midterm I** — see [[Exam 1]] for everything before that.
 
@@ -15,10 +18,10 @@
 	- indicator-variable encoding; coincident/parallel/interaction model shapes; testing parallel vs. coincident lines via partial $F$
 
 1. **[[MLR Diagnostics, Transformations, and Multicollinearity]]**
-	- marginal model plots; omitted-nonlinearity residual patterns generalized to MLR; Variance Inflation Factor
+	- the hat matrix and its generalization of leverage/standardized residuals/Cook's distance to MLR; marginal model plots; omitted-nonlinearity residual patterns; Variance Inflation Factor
 
 1. **[[Model Building and Variable Selection]]**
-	- MLE conceptually; $AIC$/$AIC_c$/$BIC$; `regsubsets()`; stepwise selection; train/test validation
+	- MLE conceptually; $AIC$/$AIC_c$/$BIC$; `regsubsets()`; stepwise selection
 
 1. **[[Principal Component Analysis]]**
 	- population and sample PCA; eigenvalues/eigenvectors of $\Sigma$; proportion of variance explained; standardization before PCA
