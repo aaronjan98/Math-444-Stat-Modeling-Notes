@@ -21,7 +21,7 @@
 
 ## Practice Problems
 
-*Problems 1–2 are modeled on the professor's house-price/location example ([[Class Notes stat modeling 22.10.26]], handout pp. 34-36, $n=30$) — the specific coefficient values below are illustrative, not independently re-run, since the raw dataset isn't available outside the handout.*
+*Problems 1–2 are modeled on the professor's house-price/location example (22.10.26 class notes, handout pp. 34-36, $n=30$) — the specific coefficient values below are illustrative, not independently re-run, since the raw dataset isn't available outside the handout.*
 
 **Problem 1.** House sale price (`Price`, \$1000s) is modeled using area (`Area`, 100s sq ft) and location, with in-town as the reference category and two indicators for inner suburb ($I_1$) and outer suburb ($I_2$), allowing both intercept and slope to vary by location:
 

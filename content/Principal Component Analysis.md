@@ -22,6 +22,10 @@
 - **Standardize before PCA when the original variables are on very different scales** (e.g. one variable in dollars, another in years) — otherwise the variable with the largest raw variance dominates the components for a reason that has nothing to do with real importance.
 	- Standardizing means working with $Z_i=(X_i-\mu_i)/\sqrt{\sigma_{ii}}$ for each variable; PCA on the standardized variables uses the *correlation* matrix instead of the covariance matrix (they coincide here, since $\operatorname{Var}(Z_i)=1$ makes covariance and correlation the same number).
 	- Rule of thumb specific to the standardized case: keep only the components whose eigenvalue (of the correlation matrix) exceeds $1$ — there's no deep theoretical justification for this particular cutoff, it's purely a convention.
+- **A scree plot is a bar chart of each component's variance ($\hat\lambda_i$) against its component number**, ordered largest to smallest — it's the visual version of the "how many components to keep" question.
+	- Reading it: look for the **elbow** — the point where the bars stop dropping sharply and flatten out. Components before the elbow are worth keeping; the flat tail afterward is mostly noise.
+	- Deciding how many components to keep, three criteria, not always in agreement: Kaiser's rule (eigenvalue $>1$, standardized case only), a cumulative-variance cutoff (e.g. keep enough components to explain $80$–$90\%$), or the scree plot's elbow. No single criterion is uniquely correct — read all three and use judgment.
+	- In R, `plot()` on a `"prcomp"` object dispatches to a scree plot automatically; `factoextra::fviz_eig()` draws the same plot with percentages labeled on each bar.
 
 ## Practice Problems
 
@@ -42,3 +46,11 @@
 **Problem 3.** True or False: before running PCA on a dataset where one variable is measured in dollars (values in the thousands) and another in years (values under 100), it's safe to run PCA directly on the raw covariance matrix without standardizing.
 
 - *Solution.* **False.** With variables on very different scales, the dollar variable will have a far larger raw variance just from its units, and PCA on the raw covariance matrix will end up dominated by that variable for a reason that has nothing to do with which variable is actually more informative. Standardize first (equivalently, run PCA on the correlation matrix) so both variables contribute on a comparable scale.
+
+**Problem 4.** Using Example 8.1's own eigenvectors ($\underline e_1'=(.383,-.924,0)$, $\underline e_2'=(0,0,1)$, $\underline e_3'=(.924,.383,0)$), compute all three principal component values for one observation $\underline x=(4,1,2)$.
+
+- *Solution.*
+	- $Y_1=\underline e_1'\underline x=.383(4)-.924(1)+0(2)=1.532-0.924=0.608$
+	- $Y_2=\underline e_2'\underline x=0(4)+0(1)+1(2)=2$
+	- $Y_3=\underline e_3'\underline x=.924(4)+.383(1)+0(2)=3.696+0.383=4.079$
+	- Same mechanical move every time: each component's value is just its eigenvector dotted with the observation's variable values — no new formula needed beyond $Y_i=\underline e_i'\underline x$ itself.
