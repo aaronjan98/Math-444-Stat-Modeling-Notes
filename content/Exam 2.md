@@ -11,27 +11,17 @@
 
 ## Queue
 
-**Chapter 4 — Weighted Least Squares**
-
-1. **[[Weighted Least Squares]]**
+1. **[[Weighted Least Squares]]** (Chapter 4)
 	- WLS weights and estimation; OLS vs. WLS; Breusch-Pagan test for heteroscedasticity; transformation vs. WLS
 
-**Chapter 5 — ANCOVA and Dummy Variables**
-
-1. **[[Analysis of Covariance and Dummy Variables]]**
+1. **[[Analysis of Covariance and Dummy Variables]]** (Chapter 5)
 	- indicator-variable encoding; coincident/parallel/interaction model shapes; testing parallel vs. coincident lines via partial $F$
 
-**Chapters 3 and 6 — Diagnostics, Transformations, and Multicollinearity**
-
-1. **[[MLR Diagnostics, Transformations, and Multicollinearity]]**
+1. **[[MLR Diagnostics, Transformations, and Multicollinearity]]** (Chapters 3 and 6)
 	- the hat matrix and its generalization of leverage/standardized residuals/Cook's distance to MLR; marginal model plots; omitted-nonlinearity residual patterns; Variance Inflation Factor
 
-**Chapters 6 and 7.1–7.2 — Model Building and Variable Selection**
-
-1. **[[Model Building and Variable Selection]]**
+1. **[[Model Building and Variable Selection]]** (Chapters 6 and 7.1–7.2)
 	- MLE conceptually; $AIC$/$AIC_c$/$BIC$; `regsubsets()`; stepwise selection
 
-**Chapter 8 — Principal Component Analysis**
-
-1. **[[Principal Component Analysis]]**
+1. **[[Principal Component Analysis]]** (Chapter 8)
 	- population and sample PCA; eigenvalues/eigenvectors of $\Sigma$; proportion of variance explained; standardization before PCA
