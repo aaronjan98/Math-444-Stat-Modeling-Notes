@@ -1,10 +1,10 @@
 - **Exam:** Thursday, December 3, 2026
-	- **Coverage confirmed by the instructor:** Chapter 3 (diagnostics/transformation, repeated from Ch. 6), Chapter 4 (Weighted Least Squares), Chapter 5 (MLR, ANCOVA/dummy variables), Chapter 6 (leverage, residual properties, transformation, multicollinearity/VIF, variable selection), Chapter 7.1–7.2 only (adjusted $R^2$, AIC, BIC), and a multivariate unit on Principal Component Analysis (Johnson & Wichern, Ch. 8: eigenvalues/eigenvectors, PC values, scree plots). Plus multiple choice/conceptual questions.
-	- **Confirmed exam-content flag:** PCA — eigenvalues of $\Sigma$ will be given, with the task of identifying/working out the first principal component from them.
-	- **Confirmed exam-content flag:** the hat matrix $H=X(X'X)^{-1}X'$ — its diagonal entries are what's used to find leverage points, standardized residuals, and Cook's distance, generalizing SLR diagnostics ([[Regression Diagnostics and Leverage]]) to MLR.
-	- **Confirmed NOT directly tested:** the MLE derivation itself — know *what* MLE does and that Gaussian MLE coefficients equal OLS, not how to re-derive the general MLE machinery.
-	- **Confirmed NOT required:** PCA's "Large Sample Inference" material.
-	- **Confirmed excluded:** Chapter 7.3, training/test split validation — reserved for the course's model-building project, not this exam.
+	- Coverage: Chapter 3 (diagnostics/transformation, repeated from Ch. 6), Chapter 4 (Weighted Least Squares), Chapter 5 (MLR, ANCOVA/dummy variables), Chapter 6 (leverage, residual properties, transformation, multicollinearity/VIF, variable selection), Chapter 7.1–7.2 only (adjusted $R^2$, AIC, BIC), and a multivariate unit on Principal Component Analysis (Johnson & Wichern, Ch. 8: eigenvalues/eigenvectors, PC values, scree plots). Plus multiple choice/conceptual questions.
+	- PCA: eigenvalues of $\Sigma$ will be given, with the task of identifying/working out the first principal component from them.
+	- The hat matrix $H=X(X'X)^{-1}X'$ will be on the exam — its diagonal entries are what's used to find leverage points, standardized residuals, and Cook's distance, generalizing SLR diagnostics ([[Regression Diagnostics and Leverage]]) to MLR.
+	- MLE: not the general derivation for an arbitrary distribution. The Gaussian-regression equivalence still applies — recognize $RSS$ in the exponent, explain why maximizing the likelihood equals minimizing $RSS$, and know $\hat\sigma^2_{MLE}=RSS/n\ne RSS/(n-p-1)$.
+	- PCA's "Large Sample Inference" material is not required.
+	- Chapter 7.3, training/test split validation, is excluded — reserved for the course's model-building project.
 	- Nonparametric regression was announced but the class session meant to cover it ran out of time on a PCA demo instead — unlikely to appear.
 	- Format not yet confirmed — Midterm I was 50% R output interpretation, 20% conceptual multiple choice, 30% theoretical; no statement yet on whether this holds for Midterm II.
 	- Covers material **since Midterm I** — see [[Exam 1]] for everything before that.
