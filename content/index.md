@@ -2,22 +2,6 @@
 title: Math 444 — Stat Modeling
 ---
 
-- [[Final Exam]]
-	- [[Fitting a Simple Linear Regression]]
-	- [[Regression Estimator Properties]]
-	- [[Fitting a Multiple Linear Regression]]
-	- [[Residual and Sum-of-Squares Proofs]]
-	- [[Regression Inference and ANOVA]]
-	- [[MLR Inference, ANOVA, and Adjusted R-Squared]]
-	- [[Partial F-Tests for Subsets of Predictors]]
-	- [[Regression Diagnostics and Leverage]]
-	- [[Reading R Regression Output]]
-	- [[Principal Component Analysis]]
-	- [[Analysis of Covariance and Dummy Variables]]
-	- [[Weighted Least Squares]]
-	- [[MLR Diagnostics, Transformations, and Multicollinearity]]
-	- [[Model Building and Variable Selection]]
-
 - Class Notes
 	- [[Class Notes stat modeling 15.10.26]]
 
@@ -38,3 +22,19 @@ title: Math 444 — Stat Modeling
 	- [[MLR Diagnostics, Transformations, and Multicollinearity]] (Chapters 3 and 6)
 	- [[Model Building and Variable Selection]] (Chapters 6 and 7.1–7.2)
 	- [[Principal Component Analysis]] (Chapter 8)
+
+- [[Final Exam]]
+	- [[Fitting a Simple Linear Regression]]
+	- [[Regression Estimator Properties]]
+	- [[Fitting a Multiple Linear Regression]]
+	- [[Residual and Sum-of-Squares Proofs]]
+	- [[Regression Inference and ANOVA]]
+	- [[MLR Inference, ANOVA, and Adjusted R-Squared]]
+	- [[Partial F-Tests for Subsets of Predictors]]
+	- [[Regression Diagnostics and Leverage]]
+	- [[Reading R Regression Output]]
+	- [[Principal Component Analysis]]
+	- [[Analysis of Covariance and Dummy Variables]]
+	- [[Weighted Least Squares]]
+	- [[MLR Diagnostics, Transformations, and Multicollinearity]]
+	- [[Model Building and Variable Selection]]
