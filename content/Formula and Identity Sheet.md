@@ -56,10 +56,12 @@
 1. **Multiple linear regression (MLR) — notation for $k$ predictors**
 	- Matrix form: $Y=X\beta+\epsilon$, with $X$ an $n\times(k+1)$ design matrix (intercept column plus $k$ predictor columns)
 	- Least-squares estimator
-		- $\displaystyle \hat\beta=(X'X)^{-1}X'Y$
+		- $\displaystyle \hat\beta=(X'X)^{-1}X'Y=\beta+R\varepsilon, \qquad R=(X'X)^{-1}X'$
+		- $\displaystyle E(\hat\beta\mid X)=\beta, \qquad \operatorname{Cov}(\hat\beta\mid X)=\sigma^2(X'X)^{-1}$
 	- Hat matrix and its two defining properties
 		- $\displaystyle H=X(X'X)^{-1}X', \qquad \hat Y=HY, \qquad \hat e=(I-H)Y$
 		- $H'=H$ (symmetric), $H^2=H$ (idempotent), $HX=X$, $\operatorname{tr}(H)=p$ where $p=k+1$
+		- $\displaystyle \hat e'\hat e=Y'(I-H)Y$ — $RSS$ as one quadratic form
 	- Leverage of observation $i$ is $h_{ii}$, the $i$-th diagonal entry of $H$
 		- $\displaystyle \sum_i h_{ii}=p, \qquad$ flag $h_{ii}>\frac{2p}{n}$ (SLR's $4/n$ is this with $p=2$)
 	- ANOVA degrees of freedom: regression $k$, residual $n-k-1$, total $n-1$ ($k=1$ recovers every SLR formula above)

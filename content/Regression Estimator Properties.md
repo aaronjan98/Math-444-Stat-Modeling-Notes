@@ -65,6 +65,13 @@
 	- Replace $\sigma$ by $S$ inside each standard deviation above: $SE(\hat\beta_1)=S/\sqrt{S_{xx}}$ and $SE(\hat\beta_0)=S\sqrt{\frac1n+\frac{\bar x^2}{S_{xx}}}$.
 	- That substitution is also what changes the reference distribution from normal to $t_{n-2}$ in the inference formulas later.
 
+- **The MLR generalization — the exact same proof, wearing matrix clothing.** With $k$ predictors, $\hat\beta=(X'X)^{-1}X'Y$ replaces $\hat\beta_1=\sum c_iY_i$, but the argument is identical in shape.
+	- Substitute the model $Y=X\beta+\varepsilon$ into the estimator: $\hat\beta=(X'X)^{-1}X'Y=(X'X)^{-1}X'(X\beta+\varepsilon)=(X'X)^{-1}X'X\beta+(X'X)^{-1}X'\varepsilon=\beta+R\varepsilon$, naming $R=(X'X)^{-1}X'$ — the direct matrix analogue of the weight vector $(c_1,\ldots,c_n)$.
+	- **Unbiasedness, one line:** condition on $X$ (so $R$ is a fixed matrix) and use $E(\varepsilon\mid X)=0$: $E(\hat\beta\mid X)=E(\beta+R\varepsilon\mid X)=\beta+R\,E(\varepsilon\mid X)=\beta$. Component-wise this is exactly $E(\hat\beta_0)=\beta_0$ and $E(\hat\beta_1)=\beta_1$, re-derived in one stroke instead of coefficient by coefficient.
+	- **Variance-covariance, same move with $\operatorname{Cov}$ in place of $E$:** $\operatorname{Cov}(\hat\beta\mid X)=\operatorname{Cov}(R\varepsilon\mid X)=R\operatorname{Cov}(\varepsilon\mid X)R'=R(\sigma^2I)R'=\sigma^2RR'$.
+	- $RR'=(X'X)^{-1}X'\left[(X'X)^{-1}X'\right]'=(X'X)^{-1}X'X(X'X)^{-1}=(X'X)^{-1}$ (using $(X'X)^{-1}$ symmetric), so $\boxed{\operatorname{Cov}(\hat\beta\mid X)=\sigma^2(X'X)^{-1}}$ — one matrix that packages every $\operatorname{Var}(\hat\beta_j)$ (its diagonal) and every $\operatorname{Cov}(\hat\beta_i,\hat\beta_j)$ (its off-diagonal) at once.
+	- $SE(\hat\beta_j)=S\sqrt{[(X'X)^{-1}]_{jj}}$ — the $j$-th diagonal entry of $(X'X)^{-1}$, square-rooted and scaled by $S$ in place of the unknown $\sigma$; this collapses to SLR's own $SE(\hat\beta_1)=S/\sqrt{S_{xx}}$ when $k=1$.
+
 ## Practice Problems
 
 - **Problem 1 (HW1 Q2).** Derive $\operatorname{Cov}(\hat\beta_0,\hat\beta_1)$ using bilinearity rather than memorizing it. Write it the way you would on the exam — the Concepts section above has the fully justified version; this is the fast, exam-pace version of the same derivation.
@@ -82,3 +89,9 @@
 		- $=\sqrt{264.1/191{,}473.8}$
 		- $=\sqrt{0.0013799}$
 		- $\approx0.03714$ — matches R's printed `Std. Error` exactly
+
+- **Problem 3 — the MLR formula, verified on a real 4-predictor fit (`mtcars`, $mpg\sim disp+hp+drat+wt$, $n=32$, same model as [[Fitting a Multiple Linear Regression]] Problem 2).** Given $S^2=MSE=6.77$ (the Residual row of the ANOVA table) and $\left[(X'X)^{-1}\right]_{disp,disp}=0.00001724$, verify `disp`'s printed standard error by hand.
+	- *Solution.*
+		- $SE(\hat\beta_{disp})=S\sqrt{\left[(X'X)^{-1}\right]_{disp,disp}}=\sqrt{6.77}\cdot\sqrt{0.00001724}=\sqrt{6.77\times0.00001724}$
+		- $=\sqrt{0.0001167}\approx0.01081$ — matches R's printed `Std. Error` for `disp` ($0.010805$) to four decimal places
+		- same formula, same diagonal-entry move, for every coefficient at once — no separate $c_i$-style derivation needed per predictor the way SLR required one for $\hat\beta_0$ and a different one for $\hat\beta_1$

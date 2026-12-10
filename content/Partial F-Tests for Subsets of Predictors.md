@@ -63,3 +63,10 @@
 		- $F=\dfrac{130.55/2}{337.06/16}\approx\dfrac{65.28}{21.07}\approx3.10$
 		- $p=P(F_{2,16}\ge3.10)\approx0.073$ — fail to reject $H_0$ at $\alpha=0.05$: insufficient evidence that population and income jointly improve the model once unemployment is already in it
 		- this doesn't contradict a highly significant *global* $F$ for all three predictors together — a model can explain significant overall variation while a specific conditional subset of its predictors contributes nothing further
+
+- **Problem 5 — set up the test from the model statement alone, no numbers given.** Full model: $\hat y=\beta_0+\beta_1X+\beta_2Z+\beta_3W$. Reduced model: $\mu_y=\beta_0+\beta_1X$. State $H_0/H_a$, identify $q$, and give the full model's residual degrees of freedom in terms of $n$.
+	- *Solution.*
+		- $H_0:\beta_2=\beta_3=0$ (both $Z$ and $W$ drop out given $X$ is already in the model) vs. $H_a:$ at least one of $\beta_2,\beta_3$ is nonzero.
+		- $q=2$ — two coefficients are being tested jointly.
+		- The full model has $4$ parameters ($\beta_0,\beta_1,\beta_2,\beta_3$), so $df_{full}=n-4$; the test statistic is $F=\dfrac{(RSS_R-RSS_F)/2}{RSS_F/(n-4)}\sim F_{2,\,n-4}$ under $H_0$.
+		- The skill being tested here is the setup itself, not arithmetic — a problem can hand you the models with no sums of squares at all and still expect $H_0/H_a$, $q$, and the correct degrees of freedom cold.

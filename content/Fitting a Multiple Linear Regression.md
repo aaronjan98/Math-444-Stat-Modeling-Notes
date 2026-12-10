@@ -61,7 +61,7 @@
 		- cutoff $2p/n=10/32=0.3125$
 		- only the Maserati Bora exceeds it, $h_{ii}\approx0.508$ — its combination of `disp, hp, drat, wt` sits far enough from the other 31 cars' predictor values to pull extra weight in the fit, regardless of its actual mpg
 
-- **Problem 3 — derive the hat matrix's symmetry and idempotence from scratch, cold.** Show $H'=H$ and $H^2=H$ for $H=X(X'X)^{-1}X'$.
+- **Problem 3 — derive the hat matrix's symmetry, idempotence, and the residual sum-of-squares identity, all from scratch, cold.** Show $H'=H$, $H^2=H$, and $\hat e'\hat e=Y'(I-H)Y$ for $H=X(X'X)^{-1}X'$.
 	- *Solution.*
 		- **$H'=H$:**
 			- $H'=[X(X'X)^{-1}X']'=(X')'[(X'X)^{-1}]'X'$, reversing the order of the product's transpose
@@ -73,3 +73,18 @@
 			- the middle factors multiply to $X'X$: $H^2=X(X'X)^{-1}[X'X](X'X)^{-1}X'$
 			- $(X'X)^{-1}(X'X)=I$, collapsing the bracketed piece
 			- $H^2=X\cdot I\cdot(X'X)^{-1}X'=X(X'X)^{-1}X'=H$
+		- **$\hat e'\hat e=Y'(I-H)Y$:**
+			- $\hat e=(I-H)Y$ (from the Concepts section above), and $H$ — hence $I-H$ — is symmetric (just shown)
+			- $\hat e'\hat e=[(I-H)Y]'[(I-H)Y]=Y'(I-H)'(I-H)Y=Y'(I-H)(I-H)Y$, using $(I-H)'=I-H$
+			- expand term by term — **not** a direct jump to $(I-H)^2$: $(I-H)(I-H)=I-IH-HI+H^2=I-2H+H^2$
+			- substitute $H^2=H$ (just shown): $I-2H+H^2=I-2H+H=I-H$
+			- so $\hat e'\hat e=Y'(I-H)Y$ — this is exactly $RSS$ written as one quadratic form
+
+- **Problem 4 — derive $\hat\beta=(X'X)^{-1}X'Y$ from scratch, cold.** Starting from $RSS(b)=(Y-Xb)'(Y-Xb)$, derive the normal equations and solve for $\hat\beta$.
+	- *Solution.*
+		- Expand the quadratic form: $RSS(b)=(Y-Xb)'(Y-Xb)=Y'Y-Y'Xb-b'X'Y+b'X'Xb$
+		- The two middle terms are each $1\times1$ and transposes of each other, hence equal, so they combine: $RSS(b)=Y'Y-2b'X'Y+b'X'Xb$
+		- Differentiate with respect to $b$, using $\dfrac{d}{db}(b'c)=c$ and $\dfrac{d}{db}(b'Ab)=2Ab$ for symmetric $A$ (here $A=X'X$, symmetric since $(X'X)'=X'X$): $\dfrac{d(RSS)}{db}=-2X'Y+2X'Xb$
+		- Set the derivative to $\mathbf0$ and solve: $-2X'Y+2X'Xb=0\Rightarrow X'Xb=X'Y$ — the normal equations, the direct matrix generalization of SLR's two normal equations
+		- $X$ has full column rank, so $X'X$ is invertible; left-multiply both sides by $(X'X)^{-1}$: $(X'X)^{-1}X'Xb=(X'X)^{-1}X'Y\Rightarrow b=(X'X)^{-1}X'Y$
+		- So $\boxed{\hat\beta=(X'X)^{-1}X'Y}$ — the same minimize-$RSS$, set-derivative-to-zero, solve recipe as SLR, just packaged for all $k+1$ coefficients simultaneously instead of two at a time
