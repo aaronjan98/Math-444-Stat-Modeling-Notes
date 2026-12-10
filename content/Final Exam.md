@@ -3,7 +3,7 @@
 	- SLR and MLR estimator properties ($E$ and $\operatorname{Var}$ of $\hat\beta$ for both). How OLS is obtained in SLR (the two normal equations, solved by substitution) and in MLR (matrix calculus). Hat matrix properties — $H^2=H$, $H'=H$, and the residual sum-of-squares identity $\hat e'\hat e=Y'(I-H)Y$ — direct repeat from Exam 2. Computing parts of an ANOVA table and how $R^2$ relates to the other quantities in it. Hypothesis tests performed directly from given R output. Partial $F$-tests given full/reduced models and ANOVA output. Principal component analysis — variance of the first PC, proportion of variance explained, how many components to keep — also a direct repeat from Exam 2.
 	- Format not yet confirmed to match Exam 1/Exam 2's split exactly, but expect the same flavor: R output given for interpretation, conceptual multiple choice, and a theoretical portion covering results proved in class.
 	- **Allowed:** a formula sheet, any size.
-	- **Memorize:** everything on [[Formula and Identity Sheet]], especially the MLR estimator properties and hat-matrix identities added for this exam.
+	- **Quick reference:** [[Formula and Identity Sheet]], now including the MLR estimator-properties and hat-matrix identities added for this exam.
 
 ## Queue
 
